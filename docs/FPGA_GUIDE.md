@@ -1,6 +1,6 @@
 # Running the Serial System Bus on your FPGA
 
-The design is plain Verilog with no vendor IP, so it works on any FPGA with enough logic and a clock. We built it in Vivado for a Xilinx Kintex-7 (`xc7k70tfbv676-1`) with a 125 MHz clock.
+The design is plain Verilog with no vendor IP, so it works on any FPGA with enough logic and a clock. We built it in Vivado for a Xilinx Zynq-7010 (XC7Z010) with a 125 MHz clock. The design is small, using about 540 LUTs and 1,060 flip-flops, so almost any FPGA will fit it.
 
 ## 1. Create a project
 

@@ -9,6 +9,8 @@ The bus connects:
 - **3 memory slaves**, one of which can pause a slow read (a *split transaction*) so the other master can use the bus meanwhile.
 - **1 bridge slave** that forwards a request over a UART link to a second board, so two buses can work as one system.
 
+**Target FPGA:** Xilinx Zynq-7010 (XC7Z010), 125 MHz clock, built with Vivado.
+
 **More information**
 - Design report, with the full details and waveforms: [`docs/System_Bus_Final_Report.pdf`](docs/System_Bus_Final_Report.pdf)
 
@@ -43,6 +45,14 @@ The request frame is 24 bits: a 15-bit address, a write-enable bit and 8 bits of
 | Slave 1 (split) | 4K | `0 01 XXXX XXXX XXXX` |
 | Slave 2 | 2K | `0 10 0 XXX XXXX XXXX` |
 | Bridge (Slave 3) | – | `1 XX XXX XXXX XXXX` (bit 14 = 1 means the other board) |
+
+## Implementation results
+
+All timing constraints are met, and the design uses only about 3% of the LUTs and flip-flops.
+
+![Timing summary](images/timing_util.png)
+
+![Resource utilization](images/resource_util.png)
 
 ## Repository layout
 
