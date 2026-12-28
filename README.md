@@ -5,13 +5,12 @@
 This is a **serial system bus**, designed in Verilog and implemented on an FPGA. It lets masters read and write slaves, and each transaction (address, read/write flag and data) is sent bit by bit over a single wire.
 
 The bus connects:
-- **2 masters** that compete for the bus, with an arbiter deciding who goes first;
-- **3 memory slaves**, one of which can pause a slow read (a *split transaction*) so the other master can use the bus meanwhile;
+- **2 masters** that compete for the bus, with an arbiter deciding who goes first.
+- **3 memory slaves**, one of which can pause a slow read (a *split transaction*) so the other master can use the bus meanwhile.
 - **1 bridge slave** that forwards a request over a UART link to a second board, so two buses can work as one system.
 
 **More information**
 - Design report, with the full details and waveforms: [`docs/System_Bus_Final_Report.pdf`](docs/System_Bus_Final_Report.pdf)
-- Running it on your own FPGA: [`docs/FPGA_GUIDE.md`](docs/FPGA_GUIDE.md)
 
 ## Architecture
 
